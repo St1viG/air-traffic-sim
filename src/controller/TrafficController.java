@@ -1,6 +1,7 @@
 package controller;
 
 import gui.*;
+import gui.map.MapPanel;
 import logic.AirportTrafficManager;
 import logic.AirportTrafficManagerException;
 import model.Airport;
@@ -18,11 +19,10 @@ public class TrafficController {
     private  final MainWindow mainWindow;
 
     private void setupListeners() {
-
-        mainWindow.getAirportInputPanel().getAddAirportButton()
+        mainWindow.getInputDisplayPanel().getAirportInputPanel().getAddAirportButton()
                 .addActionListener(e -> handleAddAirport());
 
-        mainWindow.getFlightInputPanel().getAddFlightButton()
+        mainWindow.getInputDisplayPanel().getFlightInputPanel().getAddFlightButton()
                 .addActionListener(e -> handleAddFlight());
 
         // --- 3. Povezivanje Menija (primer za Import, bice implementirano kasnije) ---
@@ -35,18 +35,18 @@ public class TrafficController {
         this.manager = airportTrafficMenager;
         this.mainWindow = mainWindow;
 
-        mainWindow.getAirportViewButton().addActionListener(e -> {
-            mainWindow.showView("Airport");
+        mainWindow.getInputDisplayPanel().getAirportViewButton().addActionListener(e -> {
+            mainWindow.getInputDisplayPanel().showView("Airport");
         });
 
-        mainWindow.getFlightViewButton().addActionListener(e -> {
-            mainWindow.showView("Flight");
+        mainWindow.getInputDisplayPanel().getFlightViewButton().addActionListener(e -> {
+            mainWindow.getInputDisplayPanel().showView("Flight");
         });
         setupListeners();
     }
 
     private void handleAddAirport() {
-        AirportInputPanel inputPanel = mainWindow.getAirportInputPanel();
+        AirportInputPanel inputPanel = mainWindow.getInputDisplayPanel().getAirportInputPanel();
     try {
         String name = inputPanel.getNameInput();
         String IATA = inputPanel.getIATAInput();
@@ -61,7 +61,6 @@ public class TrafficController {
 
         validateField(name);
         validateField(IATA);
-
         manager.addAirport(name, IATA, Coords.getX(), Coords.getY());
 
     }catch (ModelException | AirportTrafficManagerException | NumberFormatException e){
@@ -75,7 +74,7 @@ public class TrafficController {
     }
 
     private void handleAddFlight() {
-        FlightInputPanel inputPanel = mainWindow.getFlightInputPanel();
+        FlightInputPanel inputPanel = mainWindow.getInputDisplayPanel().getFlightInputPanel();
 
         String departureAirport = inputPanel.getDepartureAirport();
         String arrivalAirport = inputPanel.getArrivalAirport();
@@ -91,12 +90,12 @@ public class TrafficController {
              updateFlightDisplay();
 
             inputPanel.clearFields();
-
+            
     }
 
 
     private void updateFlightDisplay() {
-        FlightDisplayPanel displayPanel = mainWindow.getFlightDisplayPanel();
+        FlightDisplayPanel displayPanel = mainWindow.getInputDisplayPanel().getFlightDisplayPanel();
         List<Flight> flights = manager.getFlights();
 
         displayPanel.clearDisplay();
@@ -114,9 +113,13 @@ public class TrafficController {
 
 
     private void updateAirportDisplay() {
-        AirportDisplayPanel displayPanel = mainWindow.getAirportDisplayPanel();
+        AirportDisplayPanel displayPanel = mainWindow.getInputDisplayPanel().getAirportDisplayPanel();
         List<Airport> airports = manager.getAirports();
 
         displayPanel.clearAndRepaint(airports);
+    }
+
+    public AirportTrafficManager getManager(){
+        return this.manager;
     }
 }
