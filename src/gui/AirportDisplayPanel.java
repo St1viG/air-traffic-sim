@@ -2,6 +2,8 @@ package gui;
 
 import java.awt.*;
 import java.util.List;
+
+import controller.TrafficController;
 import model.Airport;
 import java.util.ArrayList;
 
@@ -32,18 +34,18 @@ public class AirportDisplayPanel extends Panel {
         add(scrollPane, BorderLayout.CENTER);
     }
 
-    public void addAirportRow(Airport airport) {
-        AirportRowPanel rowPanel = new AirportRowPanel(airport);
+    public void addAirportRow(Airport airport, TrafficController trafficController) {
+        AirportRowPanel rowPanel = new AirportRowPanel(airport, trafficController);
         this.rowContainer.add(rowPanel);
         this.rowPanels.add(rowPanel);
 
         this.rowContainer.validate();
     }
 
-    public void clearAndRepaint(List<Airport> airports) {
+    public void clearAndRepaint(List<Airport> airports, TrafficController trafficController) {
         clearDisplay();
         for(Airport a : airports) {
-            addAirportRow(a);
+            addAirportRow(a, trafficController);
         }
 
         this.validate();

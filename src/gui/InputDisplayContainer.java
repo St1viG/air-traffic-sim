@@ -1,5 +1,7 @@
 package gui;
 
+import logic.AirportTrafficManager;
+
 import java.awt.*;
 
 public class InputDisplayContainer extends Panel {
@@ -12,13 +14,13 @@ public class InputDisplayContainer extends Panel {
     private final Panel viewPanel;
     private final Button airportViewButton;
     private final Button flightViewButton;
+    private final SimulationPanel simulationPanel;
 
-
-    public InputDisplayContainer(){
+    public InputDisplayContainer(AirportTrafficManager manager){
         setLayout(new BorderLayout());
 
         this.airportInputPanel = new AirportInputPanel();
-        this.flightInputPanel = new FlightInputPanel();
+        this.flightInputPanel = new FlightInputPanel(manager);
 
         this.flightDisplayPanel = new FlightDisplayPanel();
         this.airportDisplayPanel = new AirportDisplayPanel();
@@ -26,7 +28,7 @@ public class InputDisplayContainer extends Panel {
         this.viewPanel = new Panel(cardLayout);
         this.airportViewButton = new Button("Airport View");
         this.flightViewButton = new Button("Flight View");
-
+        this.simulationPanel = new SimulationPanel();
 
         Panel airportCard = new Panel(new BorderLayout());
 
@@ -50,7 +52,7 @@ public class InputDisplayContainer extends Panel {
 
         add(controlPanel, BorderLayout.NORTH);
         add(viewPanel, BorderLayout.CENTER);
-
+        add(simulationPanel, BorderLayout.SOUTH);
         setPreferredSize(new Dimension(400, 600));
     }
 
@@ -73,6 +75,7 @@ public class InputDisplayContainer extends Panel {
     public FlightInputPanel getFlightInputPanel() { return this.flightInputPanel; }
     public FlightDisplayPanel getFlightDisplayPanel() { return this.flightDisplayPanel; }
     public AirportDisplayPanel getAirportDisplayPanel() { return this.airportDisplayPanel; }
+    public SimulationPanel getSimulationPanel() { return this.simulationPanel;}
 
 }
 

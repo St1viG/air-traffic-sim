@@ -1,7 +1,6 @@
 package controller;
 
 import gui.*;
-import gui.map.MapPanel;
 import logic.AirportTrafficManager;
 import logic.AirportTrafficManagerException;
 import model.Airport;
@@ -10,6 +9,9 @@ import model.Flight;
 import model.ModelException;
 import java.util.List;
 
+import gui.FlightInputPanel;
+import simulation.Simulator;
+
 import static utilities.InputValidator.validateField;
 
 
@@ -17,16 +19,19 @@ public class TrafficController {
 
     private  final AirportTrafficManager manager;
     private  final MainWindow mainWindow;
+    private final Simulator simulator;
 
     private void setupListeners() {
         mainWindow.getInputDisplayPanel().getAirportInputPanel().getAddAirportButton()
-                .addActionListener(e -> handleAddAirport());
+                .addActionListener(_ -> handleAddAirport());
 
         mainWindow.getInputDisplayPanel().getFlightInputPanel().getAddFlightButton()
-                .addActionListener(e -> handleAddFlight());
-
-        // --- 3. Povezivanje Menija (primer za Import, bice implementirano kasnije) ---
-        // mainWindow.getImportItem().addActionListener(e -> handleImport());
+                .addActionListener(_ -> handleAddFlight());
+        
+        // mainWindow.getImportItem().addActionListener(_ -> handleImport());
+        mainWindow.getInputDisplayPanel().getSimulationPanel().getStartButton().addActionListener(_ -> {simulator.startSim();});
+        mainWindow.getInputDisplayPanel().getSimulationPanel().getPauseButton().addActionListener(_ -> {simulator.pauseSim();});
+        mainWindow.getInputDisplayPanel().getSimulationPanel().getResetButton().addActionListener( _ -> {simulator.resetSim();});
     }
 
 
@@ -34,14 +39,10 @@ public class TrafficController {
 
         this.manager = airportTrafficMenager;
         this.mainWindow = mainWindow;
+        this.simulator = new Simulator(this);
+        mainWindow.getInputDisplayPanel().getAirportViewButton().addActionListener(_ -> mainWindow.getInputDisplayPanel().showView("Airport"));
 
-        mainWindow.getInputDisplayPanel().getAirportViewButton().addActionListener(e -> {
-            mainWindow.getInputDisplayPanel().showView("Airport");
-        });
-
-        mainWindow.getInputDisplayPanel().getFlightViewButton().addActionListener(e -> {
-            mainWindow.getInputDisplayPanel().showView("Flight");
-        });
+        mainWindow.getInputDisplayPanel().getFlightViewButton().addActionListener(_ -> mainWindow.getInputDisplayPanel().showView("Flight"));
         setupListeners();
     }
 
@@ -67,6 +68,10 @@ public class TrafficController {
         new ErrorMessage(mainWindow,  e.getMessage()).display();
     }
         updateAirportDisplay();
+
+        this.mainWindow.getInputDisplayPanel().getFlightInputPanel().updateAirportChoices();
+
+        updateMapView();
 
         inputPanel.clearFields();
 
@@ -116,10 +121,19 @@ public class TrafficController {
         AirportDisplayPanel displayPanel = mainWindow.getInputDisplayPanel().getAirportDisplayPanel();
         List<Airport> airports = manager.getAirports();
 
-        displayPanel.clearAndRepaint(airports);
+        displayPanel.clearAndRepaint(airports, this);
     }
 
-    public AirportTrafficManager getManager(){
-        return this.manager;
+    public void updateMapView() {
+        if (mainWindow != null) {
+            mainWindow.getMapPanel().repaint();
+        }
     }
+
+    public void updateSimTimeDisplay(){
+        SimulationPanel simPanel = mainWindow.getSimulationPanel();
+
+        simPanel.updateTime(simulator.getCurrentTime());
+    }
+
 }

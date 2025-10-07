@@ -1,6 +1,5 @@
 package gui.map;
 
-import controller.TrafficController;
 import logic.AirportTrafficManager;
 import model.Airport;
 import model.Coordinates;
@@ -8,25 +7,25 @@ import model.Coordinates;
 import java.awt.*;
 import java.util.List;
 
-public class MapPanel extends Canvas {
+public class MapCanvas extends Canvas {
     private final List<Airport> airports;
 
     private Airport selectedAirport = null;
     private boolean isBlinking = false;
 
-    public MapPanel(List<Airport> airportList, AirportTrafficManager manager) {
+    public MapCanvas( AirportTrafficManager manager) {
         this.airports = manager.getAirports();
 
         setBackground(Color.LIGHT_GRAY);
+        setPreferredSize(new Dimension(700, 700));
     }
-    // U gui.map/MapPanel.java
 
     private Point connectToPixel(Coordinates coord){
         Dimension size = getSize();
         int width = size.width;
         int height = size.height;
 
-        final double COORD_RANGE = 180.0; // 90 - (-90)
+        final double COORD_RANGE = 180.0;
 
         int px = (int) (((coord.getX() + 90.0) / COORD_RANGE) * width);
 
@@ -66,7 +65,10 @@ public class MapPanel extends Canvas {
 
             g.setColor(Color.BLACK);
             g.setFont(new Font(Font.MONOSPACED, Font.BOLD, 10));
-            g.drawString(airport.getIATA(), x + AIRPORT_SIZE + 2, y + AIRPORT_SIZE);
+            if(x <= 85)
+                g.drawString(airport.getIATA(), x + AIRPORT_SIZE + 2, y + AIRPORT_SIZE);
+            else
+                g.drawString(airport.getIATA(), x - AIRPORT_SIZE - 2, y);
         }
     }
 

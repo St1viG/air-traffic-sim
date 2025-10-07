@@ -1,7 +1,7 @@
 package gui;
 
 import controller.TrafficController;
-import gui.map.MapPanel;
+import gui.map.MapCanvas;
 import logic.AirportTrafficManager;
 import model.Airport;
 
@@ -13,12 +13,11 @@ import java.util.List;
 public class MainWindow  extends Frame {
 
     private final InputDisplayContainer inputDisplayContainer;
-
-
+    private final MapCanvas mapCanvas;
     public MainWindow(String title, AirportTrafficManager manager) {
         super(title);
 
-        this.inputDisplayContainer = new InputDisplayContainer();
+        this.inputDisplayContainer = new InputDisplayContainer(manager);
 
         MenuBar menuBar = new MenuBar();
         Menu fileMenu = new Menu("File");
@@ -26,14 +25,14 @@ public class MainWindow  extends Frame {
         MenuItem importItem = new MenuItem("Import from CSV");
 
         List<Airport> airportList = manager.getAirports();
-        MapPanel mapPanel = new MapPanel(airportList, manager);
+        this.mapCanvas =  new MapCanvas( manager);
 
         fileMenu.add(importItem);
         fileMenu.add(exportItem);
         menuBar.add(fileMenu);
         setMenuBar(menuBar);
 
-        add(mapPanel, BorderLayout.CENTER);
+        add(mapCanvas, BorderLayout.CENTER);
         add(inputDisplayContainer, BorderLayout.WEST);
         setSize(700, 700); //?
 
@@ -45,6 +44,8 @@ public class MainWindow  extends Frame {
             }
         });
 
+        pack();
+
     }
 
     public InputDisplayContainer getInputDisplayPanel() { return this.inputDisplayContainer; }
@@ -54,5 +55,14 @@ public class MainWindow  extends Frame {
         MainWindow window = new MainWindow("Airport Simulator", manager);
         TrafficController controller = new TrafficController(manager, window);
         window.setVisible(true);
+    }
+
+    public MapCanvas getMapPanel() {
+        return this.mapCanvas;
+    }
+
+
+    public SimulationPanel getSimulationPanel() {
+        return this.getInputDisplayPanel().getSimulationPanel();
     }
 }

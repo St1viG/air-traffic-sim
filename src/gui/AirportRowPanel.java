@@ -1,6 +1,8 @@
 package gui;
 
 import java.awt.*;
+
+import controller.TrafficController;
 import model.Airport;
 
 public class AirportRowPanel extends Panel {
@@ -8,7 +10,7 @@ public class AirportRowPanel extends Panel {
     private final Checkbox selectionCheckbox;
     private final Label dataLabel;
 
-    public AirportRowPanel(Airport airport) {
+    public AirportRowPanel(Airport airport, TrafficController trafficController) {
         setLayout(new FlowLayout(FlowLayout.LEFT, 5, 2));
 
         this.selectionCheckbox = new Checkbox();
@@ -20,7 +22,7 @@ public class AirportRowPanel extends Panel {
                 "(" + airport.getCoord().getX() + ", " + airport.getCoord().getY() + ")");
         this.dataLabel = new Label(data);
         this.dataLabel.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-        this.selectionCheckbox.addItemListener(e -> { airport.setSelected(selectionCheckbox.getState()); });
+        this.selectionCheckbox.addItemListener(_ -> { airport.setSelected(selectionCheckbox.getState()); trafficController.updateMapView(); });
 
         add(selectionCheckbox);
         add(dataLabel);

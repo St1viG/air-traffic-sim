@@ -1,17 +1,21 @@
 package gui;
 
+import logic.AirportTrafficManager;
+import model.Airport;
 import java.awt.*;
 
 public class FlightInputPanel extends Panel {
 
-    private TextField departureAirport = new TextField(3);
-    private TextField arrivalAirport = new TextField(3);
+    private Choice departureAirport = new Choice();
+    private Choice arrivalAirport = new Choice();
     private TextField departureTime = new TextField(20);
     private TextField flightDuration = new TextField(20);
     private Button submitButton = new Button("Add Flight");
+    private final AirportTrafficManager manager;
 
+    public FlightInputPanel(AirportTrafficManager manager) {
+        this.manager = manager;
 
-    public FlightInputPanel() {
         Panel panel = new Panel();
         panel.setLayout(new GridLayout(5, 2, 10, 5));
 
@@ -42,16 +46,24 @@ public class FlightInputPanel extends Panel {
 
     }
 
+    public void updateAirportChoices(){
+        departureAirport.removeAll();
+        arrivalAirport.removeAll();
+        for(Airport airport : manager.getAirports() ){
+            departureAirport.add(airport.getIATA());
+            arrivalAirport.add(airport.getIATA());
+        }
+    }
+
     public void clearFields(){
-        departureAirport.setText("");
-        arrivalAirport.setText("");
-//        coordinates.setText("");
+        departureAirport.select(0);
+        arrivalAirport.select(0);
         departureTime.setText("");
         flightDuration.setText("");
     }
 
-    public String getDepartureAirport() { return departureAirport.getText().trim(); }
-    public String getArrivalAirport() { return arrivalAirport.getText().trim(); }
+    public String getDepartureAirport() { return departureAirport.getSelectedItem(); }
+    public String getArrivalAirport() { return arrivalAirport.getSelectedItem(); }
     public String getDepartureTime() { return departureTime.getText().trim(); }
     public String getFlightDuration() { return flightDuration.getText().trim(); }
     public Button getAddFlightButton() { return submitButton; }
