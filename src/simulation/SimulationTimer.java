@@ -30,7 +30,7 @@ public class SimulationTimer extends Thread{
                     label.setText(toString());
                     label.revalidate();
                     this.min += 1;
-
+                    controller.executeSimulationStep();
                     controller.updateSimTimeDisplay();
                     Thread.sleep(tick);
                 }

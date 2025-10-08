@@ -1,16 +1,37 @@
 package model;
 
-public class AirPlane {
-    private final Airport departureAirport;
-    private final Airport arrivalAirport;
-    private final Coordinates airplaneCoords;
-//    private final double directionK;
-//    private final double directionN;
+import java.awt.*;
+import java.util.Objects;
 
-    public AirPlane(Airport departure, Airport arrival) {
-        this.departureAirport = departure;
-        this.arrivalAirport = arrival;
-        this.airplaneCoords = departure.getCoord();
+public class AirPlane {
+
+    private  Point currentPosition;
+    private final int takeoffTime;
+    private int currentFlightMin;
+    private final Flight flight;
+
+    public AirPlane(Flight flight, int takeoffTime) {
+        this.flight = flight;
+        this.takeoffTime = takeoffTime;
+        this.currentPosition = null;
+        this.currentFlightMin = 0;
+    }
+
+    public void updatePosition(int takeoffTime, Point targetPosition) {
+        this.currentFlightMin = takeoffTime;
+        if (targetPosition != null) {
+            this.currentPosition = targetPosition;
+        }
+    }
+
+    public Flight getFlight() { return flight; }
+    public long getCurrentFlightMinutes() { return currentFlightMin; }
+    public long getFlightDuration() { return flight.getFlightDuration(); }
+    public Point getCurrentPosition() { return currentPosition; }
+    public int getTakeoffMins() { return flight.getDepartureTime(); }
+
+    public boolean hasArrived(){
+        return Objects.equals(currentPosition, new Point((int) flight.getArrivalIATA().getCoord().getX(), (int) flight.getArrivalIATA().getCoord().getY()));
     }
 
 }

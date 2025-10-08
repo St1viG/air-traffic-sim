@@ -30,7 +30,6 @@ public class MainWindow  extends Frame {
         this.airportImportItem = new MenuItem("Import airports from CSV");
         this.flightImportItem = new MenuItem("Import flights from CSV");
 
-        List<Airport> airportList = manager.getAirports();
         this.mapCanvas =  new MapCanvas( manager);
 
         fileMenu.add(airportImportItem);

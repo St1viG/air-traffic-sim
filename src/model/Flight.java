@@ -28,8 +28,9 @@ public class Flight {
 
 
 
-    public String getDepartureIATA() { return from.getIATA(); }
-    public String getArrivalIATA() { return to.getIATA(); }
+//    public String getDepartureIATA() { return from.getIATA(); }
+    public Airport getDepartureIATA() { return from; }
+    public Airport getArrivalIATA() { return to; }
     public int getDepartureTime() { return departureTime; }
     public int getFlightDuration() { return flightLength; }
     public int getFlightId() { return flightId; }
