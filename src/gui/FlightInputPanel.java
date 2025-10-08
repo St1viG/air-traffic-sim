@@ -16,6 +16,7 @@ public class FlightInputPanel extends Panel {
     public FlightInputPanel(AirportTrafficManager manager) {
         this.manager = manager;
 
+        setLayout(new BorderLayout(0, 5));
         Panel panel = new Panel();
         panel.setLayout(new GridLayout(5, 2, 10, 5));
 
@@ -42,7 +43,7 @@ public class FlightInputPanel extends Panel {
         paddingWest.setPreferredSize(new Dimension(15, 15));
         add(paddingWest, BorderLayout.WEST);
 
-        add(panel,BorderLayout.NORTH);
+        add(panel,BorderLayout.CENTER);
 
     }
 

@@ -41,7 +41,6 @@ public class MapCanvas extends Canvas {
 
     @Override
     public void paint(Graphics g) {
-        // Iscrtavanje aerodroma
         final int AIRPORT_SIZE = 8;
         if (airports != null) {
             for (Airport airport : airports) {
@@ -66,9 +65,7 @@ public class MapCanvas extends Canvas {
                     g.drawString(airport.getIATA(), x - AIRPORT_SIZE * 2 - 2, y);
             }
         }
-
-        // Iscrtavanje aviona
-        final int PLANE_SIZE = 6;
+                final int PLANE_SIZE = 6;
         if (airplanes != null) {
             List<AirPlane> planesToDraw = new ArrayList<>(this.airplanes);
             for (AirPlane plane : planesToDraw) {

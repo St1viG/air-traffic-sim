@@ -12,6 +12,7 @@ public class AirportInputPanel extends Panel {
 
 
     public AirportInputPanel() {
+        setLayout(new BorderLayout(0, 5));
         Panel panel = new Panel();
         panel.setLayout(new GridLayout(5, 2, 10, 5));
 
@@ -38,7 +39,7 @@ public class AirportInputPanel extends Panel {
         paddingWest.setPreferredSize(new Dimension(15, 15));
         add(paddingWest, BorderLayout.WEST);
 
-        add(panel,BorderLayout.NORTH);
+        add(panel,BorderLayout.CENTER);
 
     }
 
