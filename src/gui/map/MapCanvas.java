@@ -11,7 +11,7 @@ import java.util.List;
 
 public class MapCanvas extends Canvas {
     private final List<Airport> airports;
-    private List<AirPlane> airplanes; // Jedina lista za avione
+    private List<AirPlane> airplanes;
     private Airport selectedAirport = null;
     private boolean isBlinking = false;
 
@@ -69,7 +69,7 @@ public class MapCanvas extends Canvas {
         if (airplanes != null) {
             List<AirPlane> planesToDraw = new ArrayList<>(this.airplanes);
             for (AirPlane plane : planesToDraw) {
-                Point p = plane.getCurrentPosition();
+                Point p = connectToPixel(plane.getCurrentCoordinates());
                 if (p != null) {
                     g.setColor(Color.BLUE);
                     g.fillOval(p.x - PLANE_SIZE / 2, p.y - PLANE_SIZE / 2, PLANE_SIZE, PLANE_SIZE);

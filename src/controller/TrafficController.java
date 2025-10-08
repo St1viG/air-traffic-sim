@@ -187,9 +187,7 @@ public class TrafficController {
         }
 
         MapCanvas mapCanvas = mainWindow.getMapPanel();
-        PlaneManager.CoordinateConverter converter = mapCanvas::connectToPixel;
-
-        planeManager.updateAllPlanes(currentTime, converter);
+        planeManager.updateAllPlanes(currentTime);
 
 
         updateMapView();

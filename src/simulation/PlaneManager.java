@@ -1,11 +1,10 @@
 package simulation;
 
 import model.AirPlane;
-import model.Coordinates;
 import model.Flight;
 
-import java.awt.*;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class PlaneManager {
@@ -16,43 +15,39 @@ public class PlaneManager {
         this.activePlanes = new ArrayList<>();
     }
 
+    /**
+     * Jednostavnija metoda za dodavanje aviona. Ne zahteva više konverter.
+     */
     public synchronized void addActiveAirplane(Flight flight, int currentTime) {
         activePlanes.add(new AirPlane(flight, currentTime));
     }
 
-    public interface CoordinateConverter {
-        Point convert(Coordinates coord);
-    }
-    public synchronized void updateAllPlanes(long currentTime, CoordinateConverter converter) {
+    /**
+     * Jednostavnija metoda za ažuriranje. Ne zahteva konverter i samo
+     * poziva 'update' metodu na svakom avionu.
+     */
+    public synchronized void updateAllPlanes(long currentTime) {
         Iterator<AirPlane> iterator = activePlanes.iterator();
+        final int deltaTime = 2;
 
         while (iterator.hasNext()) {
             AirPlane plane = iterator.next();
-            long timeSinceTakeoff = currentTime - plane.getTakeoffMins();
 
             if (plane.hasArrived()) {
                 iterator.remove();
                 continue;
             }
-
-
-            Point P_start = converter.convert(plane.getFlight().getDepartureIATA().getCoord());
-            Point P_end = converter.convert(plane.getFlight().getArrivalIATA().getCoord());
-
-
-            double duration = plane.getFlight().getFlightDuration();
-            double progress = (double)timeSinceTakeoff / duration;
-
-            if (progress > 1.0) { progress = 1.0; } // Clamping
-
-            int currentX = (int) (P_start.x + progress * (P_end.x - P_start.x));
-            int currentY = (int) (P_start.y + progress * (P_end.y - P_start.y));
-
-            plane.updatePosition((int)timeSinceTakeoff, new Point(currentX, currentY));
+            plane.update(deltaTime);
         }
     }
 
-    public List<AirPlane> getActivePlanes() { return activePlanes; }
+    /**
+     * Vraća kopiju liste aktivnih aviona radi bezbednosti pri radu sa nitima.
+     * Ovo sprečava ConcurrentModificationException.
+     */
+    public synchronized List<AirPlane> getActivePlanes() {
+        return new ArrayList<>(activePlanes);
+    }
 
     public synchronized void reset() {
         activePlanes.clear();

@@ -53,7 +53,6 @@ public class AirportInputPanel extends Panel {
 
     public String getNameInput() { return name.getText().trim(); }
     public String getIATAInput() { return IATA.getText().trim(); }
-//    public String getCoordInput() { return coordinates.getText().trim(); }
     public String getXCoordInput() { return xCoord.getText().trim(); }
     public String getYCoordInput() { return yCoord.getText().trim(); }
     public Button getAddAirportButton() { return submitButton; }
