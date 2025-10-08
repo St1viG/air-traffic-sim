@@ -14,6 +14,10 @@ public class MainWindow  extends Frame {
 
     private final InputDisplayContainer inputDisplayContainer;
     private final MapCanvas mapCanvas;
+    private final MenuItem airportImportItem;
+    private final MenuItem airportExportItem;
+    private final MenuItem flightImportItem;
+    private final MenuItem flightExportItem;
     public MainWindow(String title, AirportTrafficManager manager) {
         super(title);
 
@@ -21,14 +25,18 @@ public class MainWindow  extends Frame {
 
         MenuBar menuBar = new MenuBar();
         Menu fileMenu = new Menu("File");
-        MenuItem exportItem = new MenuItem("Export as CSV");
-        MenuItem importItem = new MenuItem("Import from CSV");
+        this.airportExportItem = new MenuItem("Export airports as CSV");
+        this.flightExportItem = new MenuItem("Export flights as CSV");
+        this.airportImportItem = new MenuItem("Import airports from CSV");
+        this.flightImportItem = new MenuItem("Import flights from CSV");
 
         List<Airport> airportList = manager.getAirports();
         this.mapCanvas =  new MapCanvas( manager);
 
-        fileMenu.add(importItem);
-        fileMenu.add(exportItem);
+        fileMenu.add(airportImportItem);
+        fileMenu.add(flightImportItem);
+        fileMenu.add(airportExportItem);
+        fileMenu.add(flightExportItem);
         menuBar.add(fileMenu);
         setMenuBar(menuBar);
 
@@ -65,4 +73,21 @@ public class MainWindow  extends Frame {
     public SimulationPanel getSimulationPanel() {
         return this.getInputDisplayPanel().getSimulationPanel();
     }
+
+    public MenuItem getAirportImportItem(){
+        return this.airportImportItem;
+    }
+
+    public MenuItem getAirportExportItem(){
+        return this.airportExportItem;
+    }
+
+    public MenuItem getFlightImportItem(){
+        return this.flightImportItem;
+    }
+
+    public MenuItem getFlightExportItem(){
+        return this.flightExportItem;
+    }
+
 }

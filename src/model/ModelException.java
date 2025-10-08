@@ -21,7 +21,6 @@ public class ModelException extends Exception {
         }
     }
 
-    // Konstruktori za prosleđivanje poruke nadklasi Exception
     public ModelException(String message) {
         super(message);
     }

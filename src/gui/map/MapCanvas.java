@@ -89,6 +89,11 @@ public class MapCanvas extends Canvas {
         return null;
     }
 
+    public boolean isBlinking() {
+        return isBlinking;
+    }
+
+
     public Airport getSelectedAirport(){
         return this.selectedAirport;
     }
