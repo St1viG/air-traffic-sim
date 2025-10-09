@@ -15,17 +15,12 @@ public class PlaneManager {
         this.activePlanes = new ArrayList<>();
     }
 
-    /**
-     * Jednostavnija metoda za dodavanje aviona. Ne zahteva više konverter.
-     */
+
     public synchronized void addActiveAirplane(Flight flight, int currentTime) {
         activePlanes.add(new AirPlane(flight, currentTime));
     }
 
-    /**
-     * Jednostavnija metoda za ažuriranje. Ne zahteva konverter i samo
-     * poziva 'update' metodu na svakom avionu.
-     */
+
     public synchronized void updateAllPlanes(long currentTime) {
         Iterator<AirPlane> iterator = activePlanes.iterator();
         final int deltaTime = 2;
@@ -41,10 +36,6 @@ public class PlaneManager {
         }
     }
 
-    /**
-     * Vraća kopiju liste aktivnih aviona radi bezbednosti pri radu sa nitima.
-     * Ovo sprečava ConcurrentModificationException.
-     */
     public synchronized List<AirPlane> getActivePlanes() {
         return new ArrayList<>(activePlanes);
     }
