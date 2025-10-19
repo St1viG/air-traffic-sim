@@ -70,4 +70,18 @@ public class AirportTrafficManager {
     public void exportFlights(String fullPath) throws IOException {
             saveFlights(fullPath, this.flightList);
     }
+
+    public Airport getClosest(Airport blockedAirport) {
+        double minDistance = Integer.MAX_VALUE;
+        Airport closestAirport = null;
+        for(Airport airport : this.airportList) {
+            if(airport.getIATA().equals(blockedAirport.getIATA()))
+                continue;
+            if(!airport.isBlocked() && airport.getCoord().getDistance(blockedAirport.getCoord()) < minDistance) {
+                minDistance = airport.getCoord().getDistance(blockedAirport.getCoord());
+                closestAirport = airport;
+            }
+        }
+        return closestAirport;
+    }
 }

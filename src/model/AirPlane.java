@@ -9,6 +9,7 @@ public class AirPlane {
     private int elapsedFlightTime;
     private final Flight flight;
     private  Airport arrivalAirport;
+    private int segmentDuration;
 
     private double vX;
     private double vY;
@@ -38,6 +39,7 @@ public class AirPlane {
             System.err.println(e.getMessage());
         }
         this.speed = sqrt(vX*vX + vY*vY);
+        this.segmentDuration = flight.getFlightDuration();
     }
 
     public void update(int deltaTime) {
@@ -49,7 +51,7 @@ public class AirPlane {
     }
 
     public boolean hasArrived() {
-        return elapsedFlightTime >= flight.getFlightDuration();
+        return elapsedFlightTime >= segmentDuration;
     }
 
     public Flight getFlight() { return flight; }
@@ -58,13 +60,18 @@ public class AirPlane {
     public Airport getArrivalAirport() { return arrivalAirport; }
 
     public void redirectFlight(Airport arrivalAirport) {
+
         double newDeltaX = arrivalAirport.getCoord().getX() - this.currentCoordinates.getX();
         double newDeltaY = arrivalAirport.getCoord().getY() - this.currentCoordinates.getY();
         double delta = sqrt(newDeltaX*newDeltaX + newDeltaY*newDeltaY);
         double newVX = newDeltaX / delta * this.speed;
         double newVY = newDeltaY / delta * this.speed;
+        int newElapsedFlightTime = (int) (delta / this.speed);
         this.arrivalAirport = arrivalAirport;
         this.vX = newVX;
         this.vY = newVY;
+        this.elapsedFlightTime = 0;
+        this.segmentDuration = newElapsedFlightTime;
     }
+
 }

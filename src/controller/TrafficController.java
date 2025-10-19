@@ -40,7 +40,7 @@ public class TrafficController {
         this.manager = airportTrafficMenager;
         this.mainWindow = mainWindow;
         this.simulator = new Simulator(this);
-        this.planeManager = new PlaneManager();
+        this.planeManager = new PlaneManager(this.manager);
         this.dispatcher = new Dispatcher();
         this.inactivityManager = new InactivityManager(mainWindow);
 
@@ -183,12 +183,11 @@ public class TrafficController {
 
         List<Flight> dispatchedFlights = dispatcher.checkAndDispatchFlights(currentTime);
         for (Flight flight : dispatchedFlights) {
-            planeManager.addActiveAirplane(flight, currentTime);
+            if(!flight.getArrivalIATA().isBlocked())
+                planeManager.addActiveAirplane(flight, currentTime);
         }
 
-        MapCanvas mapCanvas = mainWindow.getMapPanel();
         planeManager.updateAllPlanes(currentTime);
-
 
         updateMapView();
     }

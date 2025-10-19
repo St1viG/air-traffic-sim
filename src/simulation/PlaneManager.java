@@ -1,5 +1,6 @@
 package simulation;
 
+import logic.AirportTrafficManager;
 import model.AirPlane;
 import model.Flight;
 
@@ -10,8 +11,10 @@ import java.util.List;
 public class PlaneManager {
 
     private final List<AirPlane> activePlanes;
+    private final AirportTrafficManager manager;
 
-    public PlaneManager() {
+    public PlaneManager(AirportTrafficManager manager) {
+        this.manager = manager;
         this.activePlanes = new ArrayList<>();
     }
 
@@ -32,6 +35,8 @@ public class PlaneManager {
                 iterator.remove();
                 continue;
             }
+            if(plane.getArrivalAirport().isBlocked())
+                plane.redirectFlight(manager.getClosest(plane.getArrivalAirport()));
             plane.update(deltaTime);
         }
     }

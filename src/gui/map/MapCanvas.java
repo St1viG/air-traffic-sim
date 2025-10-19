@@ -51,9 +51,15 @@ public class MapCanvas extends Canvas {
                 int y = p.y - AIRPORT_SIZE / 2;
 
                 if (airport.equals(selectedAirport)) {
-                    g.setColor(isBlinking ? Color.RED : Color.DARK_GRAY);
+                    if(airport.isBlocked())
+                        g.setColor(Color.BLACK);
+                    else
+                        g.setColor(isBlinking ? Color.RED : Color.DARK_GRAY);
                 } else {
-                    g.setColor(Color.DARK_GRAY);
+                    if(airport.isBlocked())
+                        g.setColor(Color.BLACK);
+                    else
+                        g.setColor(Color.DARK_GRAY);
                 }
                 g.fillRect(x, y, AIRPORT_SIZE, AIRPORT_SIZE);
 
