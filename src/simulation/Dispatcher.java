@@ -15,7 +15,6 @@ public class Dispatcher {
         this.flightQueue = new ArrayList<>();
     }
 
-
     public synchronized void enqueueFlight(Flight flight) {
         flightQueue.add(flight);
         flightQueue.sort(Comparator.comparingInt(Flight::getDepartureTime));

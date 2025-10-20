@@ -26,7 +26,7 @@ public class PlaneManager {
 
     public synchronized void updateAllPlanes(long currentTime) {
         Iterator<AirPlane> iterator = activePlanes.iterator();
-        final int deltaTime = 2;
+        final int deltaTime = 1;
 
         while (iterator.hasNext()) {
             AirPlane plane = iterator.next();

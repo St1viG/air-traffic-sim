@@ -62,7 +62,9 @@ public class TrafficController {
 
         mainWindow.getInputDisplayPanel().getSimulationPanel().getStartButton().addActionListener(_ -> {
             inactivityManager.pause();
-            setupSimulationFlights();
+            if (!simulator.isRunning() && !simulator.isPaused()) {
+                setupSimulationFlights();
+            }
             simulator.startSim();
         });
         mainWindow.getInputDisplayPanel().getSimulationPanel().getPauseButton().addActionListener(_ -> {
