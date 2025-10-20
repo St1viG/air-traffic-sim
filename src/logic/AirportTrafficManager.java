@@ -28,14 +28,13 @@ public class AirportTrafficManager {
         validateField(IATA);
         validateIATA(IATA);
         Airport newAirport =  new Airport(name, IATA, new Coordinates(x,y));
-        if(airportMap.containsKey(newAirport.getIATA())) {
-            throw new AirportTrafficManagerException.IATACodeAlreadyExistsException(IATA);
-        }
+        if (airportMap.containsKey(newAirport.getIATA())) {
+        throw new AirportTrafficManagerException.IATACodeAlreadyExistsException(IATA);
+    }
         this.airportList.add(newAirport);
         airportMap.put(IATA, newAirport);
-
     }
-    public void addAirport(Airport airport) throws  ModelException.InvalidCoordinatesException, ModelException.InvalidIATAFormatException, ModelException.InvalidFormatException, AirportTrafficManagerException {
+    public void addAirport(Airport airport) throws  AirportTrafficManagerException, ModelException.InvalidCoordinatesException{
         if(airportMap.containsKey(airport.getIATA())) {
             throw new AirportTrafficManagerException.IATACodeAlreadyExistsException(airport.getIATA());
         }

@@ -30,7 +30,7 @@ public class AirportRowPanel extends Panel {
         this.blockedCheckbox.addItemListener(_ -> { airport.setBlocked(blockedCheckbox.getState()); trafficController.updateMapView(); });
 
         add(selectionCheckbox);
-        add(blockedCheckbox);
+//        add(blockedCheckbox);
         add(dataLabel);
     }
 

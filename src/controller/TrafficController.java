@@ -36,8 +36,8 @@ public class TrafficController {
     private Timer blinkTimer;
     private static final int BLINK_RATE = 300;
 
-    public TrafficController(AirportTrafficManager airportTrafficMenager, MainWindow mainWindow) {
-        this.manager = airportTrafficMenager;
+    public TrafficController(AirportTrafficManager airportTrafficManager, MainWindow mainWindow) {
+        this.manager = airportTrafficManager;
         this.mainWindow = mainWindow;
         this.simulator = new Simulator(this);
         this.planeManager = new PlaneManager(this.manager);
@@ -45,7 +45,6 @@ public class TrafficController {
         this.inactivityManager = new InactivityManager(mainWindow);
 
         setupListeners();
-
         inactivityManager.reset();
     }
 
@@ -58,8 +57,6 @@ public class TrafficController {
         mainWindow.getFlightImportItem().addActionListener(_ -> handleImportFlights());
         mainWindow.getAirportExportItem().addActionListener(_ -> handleExportAirports());
         mainWindow.getFlightExportItem().addActionListener(_ -> handleExportFlights());
-
-
         mainWindow.getInputDisplayPanel().getSimulationPanel().getStartButton().addActionListener(_ -> {
             inactivityManager.pause();
             if (!simulator.isRunning() && !simulator.isPaused()) {
@@ -78,7 +75,6 @@ public class TrafficController {
             updateMapView();
             inactivityManager.resume();
         });
-
         mainWindow.getMapPanel().addMouseListener(new AirportSelectionMouseListener());
         mainWindow.getInputDisplayPanel().getAirportViewButton().addActionListener(_ -> {
             mainWindow.getInputDisplayPanel().showView("Airport");
@@ -103,7 +99,9 @@ public class TrafficController {
             validateField(IATA);
             manager.addAirport(name, IATA, Coords.getX(), Coords.getY());
 
-        } catch (ModelException | AirportTrafficManagerException | NumberFormatException e) {
+        }catch(NumberFormatException e){
+            new ErrorMessage(mainWindow, "Coordinates must be of type double").display();
+        } catch (ModelException | AirportTrafficManagerException  e) {
             new ErrorMessage(mainWindow, e.getMessage()).display();
         }
         updateAirportDisplay();
@@ -116,7 +114,10 @@ public class TrafficController {
         inactivityManager.reset();
         try {
             manager.addAirport(airport);
-        } catch (Exception e) {
+        }catch(ModelException.InvalidCoordinatesException e){
+
+        }
+        catch (Exception e) {
             new ErrorMessage(mainWindow, e.getMessage()).display();
         }
     }
@@ -172,7 +173,6 @@ public class TrafficController {
 
     public void updateMapView() {
         if (mainWindow != null) {
-
             mainWindow.getMapPanel().setAirplanes(planeManager.getActivePlanes());
             mainWindow.getMapPanel().repaint();
         }

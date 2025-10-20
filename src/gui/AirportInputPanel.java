@@ -46,7 +46,6 @@ public class AirportInputPanel extends Panel {
     public void clearFields(){
         name.setText("");
         IATA.setText("");
-//        coordinates.setText("");
         xCoord.setText("");
         yCoord.setText("");
     }
